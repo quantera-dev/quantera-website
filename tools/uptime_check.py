@@ -84,6 +84,12 @@ CHECKS = [
     ("HTTPS certificate: api.quanteraai.io", cert_check("api.quanteraai.io")),
 ]
 
+# A manual run with "test alert" adds one check that always fails, to prove
+# the alert issue (and its email) works end to end.
+if os.environ.get("UPTIME_TEST_ALERT") == "1":
+    CHECKS.append(("Test alert (deliberate failure from a manual run)",
+                   page_check("https://quanteraai.io/uptime-test-page-that-does-not-exist", ["x"])))
+
 
 def attempt(check) -> str | None:
     problem = None

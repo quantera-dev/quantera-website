@@ -13,6 +13,11 @@ on:
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
+    inputs:
+      test_alert:
+        description: "Add one deliberately failing check, to test the alert issue and email"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -35,6 +40,8 @@ jobs:
           sparse-checkout: tools/uptime_check.py
           sparse-checkout-cone-mode: false
       - id: check
+        env:
+          UPTIME_TEST_ALERT: ${{ inputs.test_alert && '1' || '' }}
         run: python3 tools/uptime_check.py
       - name: Open the alert issue (once) when something is down
         if: steps.check.outputs.status == 'down'
