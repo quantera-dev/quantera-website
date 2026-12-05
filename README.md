@@ -37,6 +37,21 @@ Brand blue `#2563EB` (dark mode `#3B82F6` here, `#60A5FA` in the app for contras
 
 ## What gets published
 
-**Pending (needs the `workflow` permission):** `tools/pages-workflow.yml` is the improved publishing workflow. It refuses to publish a page that `tools/build.py --check` says is out of date, and publishes only the site itself: HTML, `styles.css`, `script.js`, images, `demo.mp4`, `robots.txt`, `sitemap.xml`, `CNAME` and `.well-known/`. To turn it on, copy it over `.github/workflows/pages.yml` and push. Pushing workflow files needs a token with the `workflow` scope (`gh auth refresh -s workflow`), or you can edit the file in GitHub's web editor.
+`.github/workflows/pages.yml` refuses to publish if `tools/build.py --check` finds a page out of date. It publishes only the site itself: HTML, `styles.css`, `script.js`, images, `demo.mp4`, `robots.txt`, `sitemap.xml`, `CNAME` and `.well-known/`. Tooling and this README are not published.
 
-Until then, the existing workflow publishes the whole repository root, including `tools/` and this README. Neither holds anything secret.
+## Uptime monitor
+
+`.github/workflows/uptime.yml` runs `tools/uptime_check.py` every 5 minutes on GitHub Actions. It's free because this repository is public. It checks:
+
+- the website;
+- the app's sign-in page;
+- the app's pricing page, which proves the app can reach the API;
+- the API's health endpoint;
+- that every HTTPS certificate has at least 14 days left.
+
+A check counts as down only after failing 3 times, 20 seconds apart. When that happens, the workflow opens one issue labelled `uptime` that mentions @quantera-dev, so GitHub emails you. When everything is back up, it comments and closes the issue. To run it by hand: Actions → Uptime check → Run workflow.
+
+Two things to know:
+
+- GitHub can start scheduled runs a few minutes late.
+- GitHub pauses scheduled workflows in a public repository after 60 days without a commit. It emails a warning first; any push, or re-enabling the workflow under Actions, resumes it.

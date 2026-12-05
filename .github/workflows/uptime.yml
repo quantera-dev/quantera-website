@@ -1,0 +1,67 @@
+name: Uptime check
+
+# Every 5 minutes (GitHub may run scheduled jobs a few minutes late), check
+# quanteraai.io, app.quanteraai.io and api.quanteraai.io with
+# tools/uptime_check.py. When something is down after 3 tries, open ONE issue
+# labelled "uptime" that mentions the owner — GitHub emails them. When
+# everything is back, comment and close it. Free: public repository.
+# Note: GitHub pauses scheduled workflows in a public repository after 60
+# days without any commit, and emails a warning first — push any change (or
+# re-enable it under Actions) to keep it running.
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/uptime_check.py
+          sparse-checkout-cone-mode: false
+      - id: check
+        run: python3 tools/uptime_check.py
+      - name: Open the alert issue (once) when something is down
+        if: steps.check.outputs.status == 'down'
+        env:
+          REPORT: ${{ steps.check.outputs.report }}
+          FAILED: ${{ steps.check.outputs.failed }}
+        run: |
+          gh label create uptime --color B60205 --description "Automatic uptime alert" 2>/dev/null || true
+          open=$(gh issue list --label uptime --state open --json number --jq '.[0].number')
+          if [ -z "$open" ]; then
+            {
+              echo "**QuanteraAI is down:** $FAILED"
+              echo
+              echo "$REPORT"
+              echo
+              echo "@quantera-dev — this issue closes itself as soon as everything is back up."
+            } > body.md
+            gh issue create --title "Down: $FAILED" --label uptime --body-file body.md
+          else
+            echo "Alert issue #$open is already open."
+          fi
+      - name: Close the alert issue when everything is back up
+        if: steps.check.outputs.status == 'up'
+        env:
+          REPORT: ${{ steps.check.outputs.report }}
+        run: |
+          for n in $(gh issue list --label uptime --state open --json number --jq '.[].number'); do
+            { echo "Everything is back up."; echo; echo "$REPORT"; } > body.md
+            gh issue close "$n" --comment "$(cat body.md)"
+          done
