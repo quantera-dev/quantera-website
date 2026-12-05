@@ -3,308 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="QuanteraAI Terms of Service - Terms governing the QuanteraAI website and the post-quantum migration engineering platform.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' ; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://api.web3forms.com https://api.quanteraai.io; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'">
+    <meta name="description" content="QuanteraAI Inc.'s official Terms of Service is published at https://app.quanteraai.io/terms.">
+    <meta name="robots" content="noindex, follow">
+    <meta http-equiv="refresh" content="0; url=https://app.quanteraai.io/terms">
     <title>Terms of Service | QuanteraAI</title>
-    <script>
-        // Night mode: 8pm-6am Central, regardless of visitor's own timezone.
-        (function () {
-            try {
-                var hour = parseInt(new Intl.DateTimeFormat('en-US', {
-                    hour: 'numeric',
-                    hour12: false,
-                    timeZone: 'America/Chicago'
-                }).format(new Date()), 10);
-                if (hour >= 20 || hour < 6) {
-                    document.documentElement.setAttribute('data-theme', 'dark');
-                }
-            } catch (e) {}
-        })();
-    </script>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='7' fill='none' stroke='%2324408C' stroke-width='2.5'/%3E%3Ccircle cx='20' cy='20' r='14' fill='none' stroke='%2324408C' stroke-width='1.75' stroke-opacity='0.45'/%3E%3Ccircle cx='20' cy='20' r='3' fill='%23A8813F'/%3E%3C/svg%3E">
+    <link rel="canonical" href="https://app.quanteraai.io/terms">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <style>
-        .legal-page {
-            background: var(--cream);
-            min-height: 100vh;
-            padding: 2rem 0 4rem;
-        }
-        .legal-container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-        .legal-header {
-            text-align: center;
-            padding: 4rem 0 3rem;
-        }
-        .legal-header h1 {
-            font-size: 2.75rem;
-            font-weight: 700;
-            color: var(--ink);
-            margin-bottom: 1rem;
-        }
-        .legal-header p {
-            color: var(--ink-muted);
-            font-size: 1.125rem;
-        }
-        .legal-content {
-            background: var(--paper-white);
-            border: 1px solid var(--royal-line);
-            border-radius: var(--radius-lg);
-            padding: 3rem 2.5rem;
-        }
-        .legal-content h2 {
-            color: var(--ink);
-            font-size: 1.5rem;
-            margin-top: 2.5rem;
-            margin-bottom: 1rem;
-            font-weight: 700;
-        }
-        .legal-content h2:first-child {
-            margin-top: 0;
-        }
-        .legal-content p {
-            color: var(--ink-muted);
-            line-height: 1.8;
-            margin-bottom: 1.25rem;
-            font-size: 1rem;
-        }
-        .legal-content ul,
-        .legal-content ol {
-            color: var(--ink-muted);
-            line-height: 1.8;
-            margin-bottom: 1.25rem;
-            margin-left: 1.5rem;
-        }
-        .legal-content li {
-            margin-bottom: 0.5rem;
-        }
-        .legal-card {
-            background: var(--cream);
-            border: 1px solid var(--royal-line);
-            border-radius: var(--radius-md);
-            padding: 1.5rem 1.75rem;
-            margin-bottom: 2.5rem;
-        }
-        .legal-card strong {
-            color: var(--ink);
-        }
-        .legal-card p {
-            margin-bottom: 0;
-            margin-top: 0.5rem;
-        }
-        .legal-callout {
-            border-left: 3px solid var(--gold);
-            background: var(--cream);
-            padding: 1.25rem 1.5rem;
-            border-radius: 0 var(--radius-md) var(--radius-md) 0;
-            margin: 1.5rem 0;
-            color: var(--ink-muted);
-            line-height: 1.7;
-        }
-        .legal-fineprint {
-            color: var(--ink-faint);
-            font-size: 0.875rem;
-            margin-top: 2.5rem;
-        }
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: var(--ink-muted);
-            text-decoration: none;
-            font-size: 0.9375rem;
-            transition: all 0.3s ease;
-            margin-bottom: 2rem;
-        }
-        .back-link:hover {
-            color: var(--royal);
-            transform: translateX(-4px);
-        }
-        .last-updated {
-            color: var(--ink-faint);
-            font-size: 0.9375rem;
-            margin-bottom: 2rem;
-        }
-    </style>
+    <link rel="stylesheet" href="/styles.css">
+    <!-- seo:start -->
+    <link rel="canonical" href="https://quanteraai.io/terms.html">
+    <meta name="theme-color" content="#2563EB">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="QuanteraAI">
+    <meta property="og:title" content="Terms of Service | QuanteraAI">
+    <meta property="og:description" content="QuanteraAI Inc.&#x27;s official Terms of Service is published at https://app.quanteraai.io/terms.">
+    <meta property="og:url" content="https://quanteraai.io/terms.html">
+    <meta property="og:image" content="https://quanteraai.io/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Terms of Service | QuanteraAI">
+    <meta name="twitter:description" content="QuanteraAI Inc.&#x27;s official Terms of Service is published at https://app.quanteraai.io/terms.">
+    <meta name="twitter:image" content="https://quanteraai.io/og-image.png">
+    <!-- seo:end -->
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Main">
         <div class="container">
-            <div class="nav-brand">
-                <a href="index.html" style="display: flex; align-items: center; gap: 0.6rem; text-decoration: none;">
-                    <svg class="brand-mark" viewBox="0 0 40 40" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <circle cx="20" cy="20" r="7" stroke="currentColor" stroke-width="2.5"/>
-                        <circle cx="20" cy="20" r="14" stroke="currentColor" stroke-width="1.75" stroke-opacity="0.45"/>
-                        <circle class="brand-mark-dot" cx="20" cy="20" r="3"/>
-                    </svg>
-                    <h1 style="color: var(--royal);">QuanteraAI</h1>
-                </a>
-            </div>
-            <ul class="nav-menu">
-                <li><a href="index.html#home" class="nav-link">Home</a></li>
-                <li><a href="product.html" class="nav-link">Product</a></li>
-                <li><a href="how-it-works.html" class="nav-link">How It Works</a></li>
-                <li><a href="solutions.html" class="nav-link">Solutions</a></li>
-                <li><a href="security.html" class="nav-link">Security</a></li>
-                <li><a href="company.html" class="nav-link">Company</a></li>
-                <li><a href="demo.html" class="btn btn-primary">Request Demo</a></li>
+            <a class="nav-brand" href="/" aria-label="QuanteraAI home"><svg class="brand-mark" viewBox="0 0 40 40" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="20" cy="20" r="7" stroke="currentColor" stroke-width="2.5"/><circle cx="20" cy="20" r="14" stroke="currentColor" stroke-width="1.75" stroke-opacity="0.45"/><circle class="brand-mark-dot" cx="20" cy="20" r="3"/></svg><span class="brand-name">QuanteraAI</span></a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="/product.html" class="nav-link">Product</a></li>
+                <li><a href="/solutions.html" class="nav-link">Solutions</a></li>
+                <li><a href="/how-it-works.html" class="nav-link">How It Works</a></li>
+                <li><a href="https://app.quanteraai.io/pricing" class="nav-link">Pricing</a></li>
+                <li><a href="/security.html" class="nav-link">Security</a></li>
+                <li><a href="/docs.html" class="nav-link">Docs</a></li>
+                <li><a href="/company.html" class="nav-link">Company</a></li>
+                <li><a href="/contact.html" class="nav-link">Contact</a></li>
+                <li class="nav-actions"><a href="https://app.quanteraai.io/login" class="nav-link nav-signin" data-beacon="sign_in_click">Sign In</a><a href="https://app.quanteraai.io/start" class="btn btn-primary btn-nav" data-beacon="start_free_click">Start Free</a></li>
             </ul>
+            <button class="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
         </div>
     </nav>
 
-    <div class="legal-page">
-        <div class="legal-container">
-            <a href="index.html" class="back-link">← Back to Home</a>
-
-            <div class="legal-header">
-                <h1>Terms of Service</h1>
-                <p>Terms governing the QuanteraAI website and the post-quantum migration engineering platform</p>
-            </div>
-
-            <div class="legal-content">
-                <p class="last-updated"><strong>Effective Date:</strong> September 2026 &nbsp;&bull;&nbsp; <strong>Last Updated:</strong> September 2026</p>
-
-                <div class="legal-card">
-                    <strong>Plain-language summary:</strong>
-                    <p>QuanteraAI scans source code you submit, finds quantum-vulnerable cryptography, and can generate supported post-quantum migrations for you to review. You retain merge control at all times — QuanteraAI never applies a change on its own — and you're responsible for reviewing what it produces before you rely on it.</p>
-                </div>
-
-                <h2>1. Acceptance of Terms</h2>
-                <p>These Terms of Service ("Terms") are entered into between you and QuanteraAI LLC ("QuanteraAI," "we," "us," or "our") and govern your access to and use of the QuanteraAI website at <a href="https://quanteraai.io" style="color: var(--royal); text-decoration: none;">quanteraai.io</a> and the QuanteraAI platform (collectively, the "Services").</p>
-                <p>By accessing or using the Services, you agree to these Terms. If you do not agree, do not use the Services.</p>
-
-                <h2>2. Eligibility and Authorized Use</h2>
-                <p>You may use the Services only if you have the legal capacity and authority to enter into these Terms. If you use the Services on behalf of an organization, you represent that you are authorized to bind that organization and that you have the right to submit any repository or code you provide.</p>
-
-                <h2>3. The Service</h2>
-                <p>QuanteraAI scans source code to discover cryptography, determine what it protects, generate supported post-quantum migrations, and verify the result. Depending on the features you use, this may include:</p>
-                <ul>
-                    <li>Repository scanning via direct upload or a connected GitHub App;</li>
-                    <li>cryptographic inventory and findings, with location, purpose, and quantum-risk detail;</li>
-                    <li>policy-controlled migration generation for supported patterns; and</li>
-                    <li>automated verification (build, test, and rescan) with results delivered as a draft pull request.</li>
-                </ul>
-                <p>QuanteraAI is under active development. Some features described on our website — including automated code migration and post-migration verification for a given environment — may be partially available, in limited release, or still in development; we label these honestly on our <a href="product.html" style="color: var(--royal); text-decoration: none;">Product</a> page rather than implying they are complete.</p>
-
-                <h2>4. Your Repositories and Content</h2>
-                <p>You retain ownership of the code and materials you submit to the Services. You represent that you have the rights necessary to submit that content and to authorize QuanteraAI to process it as described in these Terms and our <a href="privacy.html" style="color: var(--royal); text-decoration: none;">Privacy Policy</a>.</p>
-                <p>You grant QuanteraAI a limited, non-exclusive right to access, process, and analyze your submitted code solely to provide, secure, and improve the Services.</p>
-
-                <h2>5. AI-Generated Output</h2>
-                <p>QuanteraAI uses AI to assist with classifying how cryptography is used in your code. AI-assisted classification and generated migrations may be incomplete or incorrect. Migration targets are determined by policy-controlled recipes, not by a model's free-form judgment, but generated code is still a proposal, not a guarantee.</p>
-                <div class="legal-callout">
-                    You are responsible for reviewing any migration, finding, or recommendation before merging it, relying on it, or representing it as compliant with any law, standard, or contractual requirement.
-                </div>
-
-                <h2>6. Human Review and Merge Control</h2>
-                <p>QuanteraAI does not merge code changes on its own. Migrations are delivered as draft pull requests for your engineers to review, test, and merge (or reject) at their discretion.</p>
-
-                <h2>7. Prohibited Uses</h2>
-                <p>You may not use the Services to:</p>
-                <ul>
-                    <li>violate any law, regulation, or third-party right;</li>
-                    <li>submit code you do not have the rights to submit;</li>
-                    <li>upload malware or attempt to compromise the security or availability of the Services;</li>
-                    <li>circumvent access controls, rate limits, or security safeguards; or</li>
-                    <li>access accounts, workspaces, or repositories without authorization.</li>
-                </ul>
-
-                <h2>8. Account Security</h2>
-                <p>You are responsible for maintaining the confidentiality of your account credentials and for activity conducted through your account. Connected GitHub access should be authorized using GitHub's own authentication methods; do not send QuanteraAI your GitHub password.</p>
-
-                <h2>9. Privacy</h2>
-                <p>Our handling of personal information and source code is described in the <a href="privacy.html" style="color: var(--royal); text-decoration: none;">QuanteraAI Privacy Policy</a>. Instructions for requesting deletion of your data are available on our <a href="data-deletion.html" style="color: var(--royal); text-decoration: none;">Data Deletion</a> page.</p>
-
-                <h2>10. Intellectual Property</h2>
-                <p>The Services, including QuanteraAI's software, branding, designs, interfaces, and documentation, are owned by QuanteraAI or its licensors and are protected by applicable intellectual-property laws. Except for rights expressly granted in these Terms, no rights are transferred to you.</p>
-
-                <h2>11. Service Availability and Changes</h2>
-                <p>We may modify, suspend, discontinue, or limit features of the Services, including features currently in development. We do not guarantee uninterrupted or error-free availability.</p>
-
-                <h2>12. Suspension and Termination</h2>
-                <p>We may suspend or terminate access to the Services if we reasonably believe your use violates these Terms, creates security or legal risk, or threatens the operation of the Services. You may stop using the Services at any time and may disconnect your GitHub account. Data deletion requests are handled as described in our Privacy Policy and Data Deletion instructions.</p>
-
-                <h2>13. Disclaimers</h2>
-                <p>To the maximum extent permitted by law, the Services are provided "as is" and "as available," without warranties of any kind, express or implied. QuanteraAI does not warrant that any finding, migration, or verification result is complete, accurate, or sufficient to satisfy any legal, regulatory, or contractual cryptography requirement. QuanteraAI is not currently SOC 2 certified or otherwise independently certified; see our <a href="security.html" style="color: var(--royal); text-decoration: none;">Security page</a> for our actual compliance status.</p>
-
-                <h2>14. Limitation of Liability</h2>
-                <p>To the maximum extent permitted by law, QuanteraAI will not be liable for indirect, incidental, special, consequential, exemplary, or punitive damages, or for loss of profits, revenue, goodwill, data, or business opportunities arising from or related to the Services, including from a generated migration you chose to merge.</p>
-
-                <h2>15. Governing Law</h2>
-                <p>These Terms are governed by the laws of the State of Texas, United States, without regard to conflict-of-law principles. Any dispute will be handled in a court of competent jurisdiction in Texas unless applicable law requires otherwise.</p>
-
-                <h2>16. Changes to These Terms</h2>
-                <p>We may update these Terms as the Services or applicable requirements change. The revised Terms will be posted on this page with an updated "Last Updated" date. Continued use of the Services after an update constitutes acceptance of the revised Terms to the extent permitted by law.</p>
-
-                <h2>17. Contact</h2>
-                <p>Questions regarding these Terms may be sent to:</p>
-                <p><strong>QuanteraAI LLC</strong><br>
-                Email: <a href="mailto:admin@quanteraai.io" style="color: var(--royal); text-decoration: none;">admin@quanteraai.io</a><br>
-                Website: <a href="https://quanteraai.io" style="color: var(--royal); text-decoration: none;">https://quanteraai.io</a></p>
-
-                <p class="legal-fineprint">This document is a practical business template and should be reviewed by qualified counsel before production use if you require legal advice for your specific organization, jurisdictions, or data practices.</p>
-            </div>
+    <section class="page-header">
+        <div class="container">
+            <h1>Terms of Service</h1>
+            <p class="page-lede">QuanteraAI Inc.'s official Terms of Service now lives with the product, next to
+            the Refund Policy and Support. Taking you there…</p>
+            <p style="margin-top: 1.5rem;"><a class="btn btn-primary" href="https://app.quanteraai.io/terms">Read the Terms of Service</a></p>
         </div>
-    </div>
+    </section>
 
-    <!-- Footer -->
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
                 <div class="footer-brand">
-                    <h3>QuanteraAI</h3>
-                    <p>Post-Quantum Migration Engineering</p>
+                    <a class="footer-logo" href="/" aria-label="QuanteraAI home"><svg class="brand-mark" viewBox="0 0 40 40" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="20" cy="20" r="7" stroke="currentColor" stroke-width="2.5"/><circle cx="20" cy="20" r="14" stroke="currentColor" stroke-width="1.75" stroke-opacity="0.45"/><circle class="brand-mark-dot" cx="20" cy="20" r="3"/></svg><span>QuanteraAI</span></a>
+                    <p>Post-Quantum Migration &amp; Verification</p>
+                    <p><a class="footer-email" href="mailto:admin@quanteraai.io">admin@quanteraai.io</a></p>
+                    <p class="footer-cta"><a href="https://app.quanteraai.io/start" class="btn btn-primary" data-beacon="start_free_click">Start Free</a><a href="https://app.quanteraai.io/login" class="footer-signin" data-beacon="sign_in_click">Sign In</a></p>
                 </div>
-
-                <div class="footer-links">
-                    <div class="footer-column">
-                        <h4>Product</h4>
-                        <ul>
-                            <li><a href="product.html">Product</a></li>
-                            <li><a href="how-it-works.html">How It Works</a></li>
-                            <li><a href="security.html">Security</a></li>
-                        </ul>
-                    </div>
-
-                    <div class="footer-column">
-                        <h4>Solutions</h4>
-                        <ul>
-                            <li><a href="solutions.html">Overview</a></li>
-                            <li><a href="industries.html">Industries</a></li>
-                        </ul>
-                    </div>
-
-                    <div class="footer-column">
-                        <h4>Company</h4>
-                        <ul>
-                            <li><a href="company.html">About</a></li>
-                            <li><a href="index.html#contact">Contact</a></li>
-                            <li><a href="demo.html">Request Demo</a></li>
-                        </ul>
-                    </div>
-
-                    <div class="footer-column">
-                        <h4>Legal</h4>
-                        <ul>
-                            <li><a href="privacy.html">Privacy Policy</a></li>
-                            <li><a href="terms.html">Terms of Service</a></li>
-                            <li><a href="data-deletion.html">Data Deletion</a></li>
-                        </ul>
-                    </div>
-                </div>
+                <nav class="footer-links" aria-label="Footer"><div class="footer-column"><h4>Product</h4><ul><li><a href="/product.html">Product</a></li><li><a href="/how-it-works.html">How It Works</a></li><li><a href="/platform.html">Cryptographic Inventory</a></li><li><a href="https://app.quanteraai.io/pricing">Pricing</a></li><li><a href="/docs.html">Documentation</a></li></ul></div><div class="footer-column"><h4>Solutions</h4><ul><li><a href="/solutions.html">Overview</a></li><li><a href="/industries.html">Industries</a></li><li><a href="/resources.html">Resources</a></li></ul></div><div class="footer-column"><h4>Company</h4><ul><li><a href="/company.html">About</a></li><li><a href="/security.html">Security &amp; Trust</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/demo.html">Request a Demo</a></li></ul></div><div class="footer-column"><h4>Legal &amp; Support</h4><ul><li><a href="https://app.quanteraai.io/support">Support</a></li><li><a href="https://app.quanteraai.io/terms">Terms of Service</a></li><li><a href="https://app.quanteraai.io/privacy">Privacy Policy</a></li><li><a href="https://app.quanteraai.io/refunds">Refund Policy</a></li><li><a href="/data-deletion.html">Data Deletion</a></li></ul></div></nav>
             </div>
-
             <div class="footer-bottom">
-                <p>&copy; 2026 QuanteraAI LLC. All rights reserved.</p>
+                <p>&copy; 2026 QuanteraAI Inc. All rights reserved. · <a href="https://www.linkedin.com/company/111823909/" rel="noopener" target="_blank">LinkedIn</a></p>
             </div>
         </div>
     </footer>
-
-    <script src="script.js"></script>
+    <script src="/script.js" defer></script>
 </body>
 </html>

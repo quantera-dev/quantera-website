@@ -1,0 +1,83 @@
+{
+  "_comment": "Single source of truth for quanteraai.io's header, footer and SEO tags (2026-12-05). Run `python tools/build.py` after editing; it rewrites every page. The app (app.quanteraai.io) mirrors the same navigation in quantera-web/src/lib/site.ts — change both together.",
+  "site_url": "https://quanteraai.io",
+  "app_url": "https://app.quanteraai.io",
+  "company": "QuanteraAI Inc.",
+  "copyright_year": 2026,
+  "brand": "QuanteraAI",
+  "tagline": "Post-Quantum Migration & Verification",
+  "email": "admin@quanteraai.io",
+  "linkedin": "https://www.linkedin.com/company/111823909/",
+  "og_image": "https://quanteraai.io/og-image.png",
+  "nav": [
+    {"label": "Product", "href": "/product.html", "match": ["/product.html", "/platform.html"]},
+    {"label": "Solutions", "href": "/solutions.html", "match": ["/solutions.html", "/industries.html", "/solutions/"]},
+    {"label": "How It Works", "href": "/how-it-works.html", "match": ["/how-it-works.html"]},
+    {"label": "Pricing", "href": "https://app.quanteraai.io/pricing", "match": []},
+    {"label": "Security", "href": "/security.html", "match": ["/security.html"]},
+    {"label": "Docs", "href": "/docs.html", "match": ["/docs.html", "/resources.html", "/resources/"]},
+    {"label": "Company", "href": "/company.html", "match": ["/company.html"]},
+    {"label": "Contact", "href": "/contact.html", "match": ["/contact.html", "/demo.html"]}
+  ],
+  "footer": [
+    {"title": "Product", "links": [
+      ["Product", "/product.html"],
+      ["How It Works", "/how-it-works.html"],
+      ["Cryptographic Inventory", "/platform.html"],
+      ["Pricing", "https://app.quanteraai.io/pricing"],
+      ["Documentation", "/docs.html"]
+    ]},
+    {"title": "Solutions", "links": [
+      ["Overview", "/solutions.html"],
+      ["Industries", "/industries.html"],
+      ["Resources", "/resources.html"]
+    ]},
+    {"title": "Company", "links": [
+      ["About", "/company.html"],
+      ["Security & Trust", "/security.html"],
+      ["Contact", "/contact.html"],
+      ["Request a Demo", "/demo.html"]
+    ]},
+    {"title": "Legal & Support", "links": [
+      ["Support", "https://app.quanteraai.io/support"],
+      ["Terms of Service", "https://app.quanteraai.io/terms"],
+      ["Privacy Policy", "https://app.quanteraai.io/privacy"],
+      ["Refund Policy", "https://app.quanteraai.io/refunds"],
+      ["Data Deletion", "/data-deletion.html"]
+    ]}
+  ],
+  "pages": {
+    "index.html": {
+      "path": "/",
+      "title": "QuanteraAI | Post-Quantum Cryptography Migration & Verification",
+      "description": "QuanteraAI finds quantum-vulnerable cryptography in your source code, builds a Cryptographic Bill of Materials (CBOM), and generates and verifies ML-KEM and ML-DSA migrations for supported patterns.",
+      "priority": "1.0", "beacon": "home_view"
+    },
+    "product.html": {"path": "/product.html", "priority": "0.9"},
+    "how-it-works.html": {"path": "/how-it-works.html", "priority": "0.9"},
+    "platform.html": {
+      "path": "/platform.html",
+      "title": "Cryptographic Inventory & CBOM | QuanteraAI",
+      "description": "Build a repository-level cryptographic inventory and Cryptographic Bill of Materials (CBOM): algorithm, purpose, key size, location, what it protects, quantum status and migration status.",
+      "priority": "0.8"
+    },
+    "solutions.html": {"path": "/solutions.html", "priority": "0.8"},
+    "industries.html": {"path": "/industries.html", "priority": "0.7"},
+    "security.html": {"path": "/security.html", "priority": "0.8"},
+    "docs.html": {"path": "/docs.html", "priority": "0.8", "beacon": "docs_view"},
+    "company.html": {"path": "/company.html", "priority": "0.6"},
+    "contact.html": {"path": "/contact.html", "priority": "0.7"},
+    "demo.html": {"path": "/demo.html", "priority": "0.7"},
+    "resources.html": {"path": "/resources.html", "priority": "0.7"},
+    "data-deletion.html": {"path": "/data-deletion.html", "priority": "0.3"},
+    "resources/harvest-now-decrypt-later.html": {"path": "/resources/harvest-now-decrypt-later.html", "priority": "0.6", "type": "article"},
+    "resources/key-establishment-vs-signatures.html": {"path": "/resources/key-establishment-vs-signatures.html", "priority": "0.6", "type": "article"},
+    "resources/what-is-post-quantum-cryptography.html": {"path": "/resources/what-is-post-quantum-cryptography.html", "priority": "0.6", "type": "article"},
+    "solutions/application-security.html": {"path": "/solutions/application-security.html", "priority": "0.6"},
+    "solutions/federal-contractors.html": {"path": "/solutions/federal-contractors.html", "priority": "0.6"},
+    "solutions/fintech.html": {"path": "/solutions/fintech.html", "priority": "0.6"},
+    "solutions/security-vendors.html": {"path": "/solutions/security-vendors.html", "priority": "0.6"},
+    "terms.html": {"path": "/terms.html", "redirect": "https://app.quanteraai.io/terms", "title": "Terms of Service | QuanteraAI"},
+    "privacy.html": {"path": "/privacy.html", "redirect": "https://app.quanteraai.io/privacy", "title": "Privacy Policy | QuanteraAI"}
+  }
+}

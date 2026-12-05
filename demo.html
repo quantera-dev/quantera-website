@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0OccKDuTmDMTnwzvLjt77b4TR9ydMPjQzRNhIgPcalo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://api.web3forms.com https://api.quanteraai.io; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'">
     <meta name="description" content="Request a technical walkthrough of QuanteraAI — post-quantum migration engineering for your codebase.">
     <title>Request a Demo | QuanteraAI</title>
     <script>
@@ -20,7 +21,7 @@
             } catch (e) {}
         })();
     </script>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='7' fill='none' stroke='%2324408C' stroke-width='2.5'/%3E%3Ccircle cx='20' cy='20' r='14' fill='none' stroke='%2324408C' stroke-width='1.75' stroke-opacity='0.45'/%3E%3Ccircle cx='20' cy='20' r='3' fill='%23A8813F'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -67,35 +68,40 @@
             .demo-form-wrap { padding: 2rem 1.5rem; }
         }
     </style>
+    <!-- seo:start -->
+    <link rel="canonical" href="https://quanteraai.io/demo.html">
+    <meta name="theme-color" content="#2563EB">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="QuanteraAI">
+    <meta property="og:title" content="Request a Demo | QuanteraAI">
+    <meta property="og:description" content="Request a technical walkthrough of QuanteraAI — post-quantum migration engineering for your codebase.">
+    <meta property="og:url" content="https://quanteraai.io/demo.html">
+    <meta property="og:image" content="https://quanteraai.io/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Request a Demo | QuanteraAI">
+    <meta name="twitter:description" content="Request a technical walkthrough of QuanteraAI — post-quantum migration engineering for your codebase.">
+    <meta name="twitter:image" content="https://quanteraai.io/og-image.png">
+    <!-- seo:end -->
 </head>
 <body>
     <!-- Navigation -->
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Main">
         <div class="container">
-            <div class="nav-brand">
-                <a href="index.html" style="display: flex; align-items: center; gap: 0.6rem; text-decoration: none;">
-                    <svg class="brand-mark" viewBox="0 0 40 40" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <circle cx="20" cy="20" r="7" stroke="currentColor" stroke-width="2.5"/>
-                        <circle cx="20" cy="20" r="14" stroke="currentColor" stroke-width="1.75" stroke-opacity="0.45"/>
-                        <circle class="brand-mark-dot" cx="20" cy="20" r="3"/>
-                    </svg>
-                    <h1 style="color: var(--royal);">QuanteraAI</h1>
-                </a>
-            </div>
-            <ul class="nav-menu">
-                <li><a href="index.html#home" class="nav-link">Home</a></li>
-                <li><a href="product.html" class="nav-link">Product</a></li>
-                <li><a href="how-it-works.html" class="nav-link">How It Works</a></li>
-                <li><a href="solutions.html" class="nav-link">Solutions</a></li>
-                <li><a href="security.html" class="nav-link">Security</a></li>
-                <li><a href="company.html" class="nav-link">Company</a></li>
-                <li><a href="demo.html" class="btn btn-primary">Request Demo</a></li>
+            <a class="nav-brand" href="/" aria-label="QuanteraAI home"><svg class="brand-mark" viewBox="0 0 40 40" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="20" cy="20" r="7" stroke="currentColor" stroke-width="2.5"/><circle cx="20" cy="20" r="14" stroke="currentColor" stroke-width="1.75" stroke-opacity="0.45"/><circle class="brand-mark-dot" cx="20" cy="20" r="3"/></svg><span class="brand-name">QuanteraAI</span></a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="/product.html" class="nav-link">Product</a></li>
+                <li><a href="/solutions.html" class="nav-link">Solutions</a></li>
+                <li><a href="/how-it-works.html" class="nav-link">How It Works</a></li>
+                <li><a href="https://app.quanteraai.io/pricing" class="nav-link">Pricing</a></li>
+                <li><a href="/security.html" class="nav-link">Security</a></li>
+                <li><a href="/docs.html" class="nav-link">Docs</a></li>
+                <li><a href="/company.html" class="nav-link">Company</a></li>
+                <li><a href="/contact.html" class="nav-link active" aria-current="page">Contact</a></li>
+                <li class="nav-actions"><a href="https://app.quanteraai.io/login" class="nav-link nav-signin" data-beacon="sign_in_click">Sign In</a><a href="https://app.quanteraai.io/start" class="btn btn-primary btn-nav" data-beacon="start_free_click">Start Free</a></li>
             </ul>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
+            <button class="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
         </div>
     </nav>
 
@@ -111,7 +117,7 @@
     <section class="section section-light">
         <div class="container">
             <div class="demo-form-wrap">
-                <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+                <form id="contactForm" action="https://api.web3forms.com/submit" method="POST" data-beacon-success="inquiry_submitted">
                     <input type="hidden" name="access_key" value="4f903e3a-1d03-4c36-9342-a6103351cb7f">
                     <input type="hidden" name="subject" value="New Demo Request - QuanteraAI Website">
                     <input type="hidden" name="from_name" value="QuanteraAI Demo Request Form">
@@ -223,54 +229,19 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-brand">
-                    <h3>QuanteraAI</h3>
-                    <p>Post-Quantum Migration Engineering</p>
+                    <a class="footer-logo" href="/" aria-label="QuanteraAI home"><svg class="brand-mark" viewBox="0 0 40 40" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="20" cy="20" r="7" stroke="currentColor" stroke-width="2.5"/><circle cx="20" cy="20" r="14" stroke="currentColor" stroke-width="1.75" stroke-opacity="0.45"/><circle class="brand-mark-dot" cx="20" cy="20" r="3"/></svg><span>QuanteraAI</span></a>
+                    <p>Post-Quantum Migration &amp; Verification</p>
+                    <p><a class="footer-email" href="mailto:admin@quanteraai.io">admin@quanteraai.io</a></p>
+                    <p class="footer-cta"><a href="https://app.quanteraai.io/start" class="btn btn-primary" data-beacon="start_free_click">Start Free</a><a href="https://app.quanteraai.io/login" class="footer-signin" data-beacon="sign_in_click">Sign In</a></p>
                 </div>
-
-                <div class="footer-links">
-                    <div class="footer-column">
-                        <h4>Product</h4>
-                        <ul>
-                            <li><a href="product.html">Product</a></li>
-                            <li><a href="how-it-works.html">How It Works</a></li>
-                            <li><a href="security.html">Security</a></li>
-                        </ul>
-                    </div>
-
-                    <div class="footer-column">
-                        <h4>Solutions</h4>
-                        <ul>
-                            <li><a href="solutions.html">Overview</a></li>
-                            <li><a href="industries.html">Industries</a></li>
-                        </ul>
-                    </div>
-
-                    <div class="footer-column">
-                        <h4>Company</h4>
-                        <ul>
-                            <li><a href="company.html">About</a></li>
-                            <li><a href="index.html#contact">Contact</a></li>
-                            <li><a href="demo.html">Request Demo</a></li>
-                        </ul>
-                    </div>
-
-                    <div class="footer-column">
-                        <h4>Legal</h4>
-                        <ul>
-                            <li><a href="privacy.html">Privacy Policy</a></li>
-                            <li><a href="terms.html">Terms of Service</a></li>
-                            <li><a href="data-deletion.html">Data Deletion</a></li>
-                        </ul>
-                    </div>
-                </div>
+                <nav class="footer-links" aria-label="Footer"><div class="footer-column"><h4>Product</h4><ul><li><a href="/product.html">Product</a></li><li><a href="/how-it-works.html">How It Works</a></li><li><a href="/platform.html">Cryptographic Inventory</a></li><li><a href="https://app.quanteraai.io/pricing">Pricing</a></li><li><a href="/docs.html">Documentation</a></li></ul></div><div class="footer-column"><h4>Solutions</h4><ul><li><a href="/solutions.html">Overview</a></li><li><a href="/industries.html">Industries</a></li><li><a href="/resources.html">Resources</a></li></ul></div><div class="footer-column"><h4>Company</h4><ul><li><a href="/company.html">About</a></li><li><a href="/security.html">Security &amp; Trust</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/demo.html">Request a Demo</a></li></ul></div><div class="footer-column"><h4>Legal &amp; Support</h4><ul><li><a href="https://app.quanteraai.io/support">Support</a></li><li><a href="https://app.quanteraai.io/terms">Terms of Service</a></li><li><a href="https://app.quanteraai.io/privacy">Privacy Policy</a></li><li><a href="https://app.quanteraai.io/refunds">Refund Policy</a></li><li><a href="/data-deletion.html">Data Deletion</a></li></ul></div></nav>
             </div>
-
             <div class="footer-bottom">
-                <p>&copy; 2026 QuanteraAI LLC. All rights reserved.</p>
+                <p>&copy; 2026 QuanteraAI Inc. All rights reserved. · <a href="https://www.linkedin.com/company/111823909/" rel="noopener" target="_blank">LinkedIn</a></p>
             </div>
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="/script.js" defer></script>
 </body>
 </html>

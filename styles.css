@@ -177,13 +177,16 @@ code, .mono {
     display: flex;
     align-items: center;
     gap: 0.6rem;
+    text-decoration: none;
+    flex-shrink: 0;
 }
 
-.nav-brand h1 {
-    font-size: 1.65rem;
+.nav-brand h1,
+.nav-brand .brand-name {
+    font-size: 1.5rem;
     font-weight: 600;
     color: var(--royal);
-    letter-spacing: 0.01em;
+    letter-spacing: 0.005em;
 }
 
 .brand-mark {
@@ -199,21 +202,34 @@ code, .mono {
     display: flex;
     list-style: none;
     align-items: center;
-    gap: 2.25rem;
+    gap: 1.5rem;
 }
 
+/* 2026-12-05: sentence-case navigation and buttons, the same as the app
+   (app.quanteraai.io), so both sites read as one product. */
 .nav-link {
     text-decoration: none;
     color: var(--ink-muted);
     font-weight: 500;
-    text-transform: uppercase;
-    font-size: 0.75rem;
-    letter-spacing: 0.09em;
-    transition: color 0.25s ease;
+    font-size: 0.9rem;
+    transition: color 0.2s ease;
 }
 
-.nav-link:hover {
+.nav-link:hover,
+.nav-link.active {
     color: var(--royal);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-left: 0.5rem;
+}
+
+.btn.btn-nav {
+    padding: 0.55rem 1.1rem;
+    font-size: 0.875rem;
 }
 
 .hamburger {
@@ -221,6 +237,9 @@ code, .mono {
     flex-direction: column;
     cursor: pointer;
     gap: 0.3rem;
+    background: none;
+    border: 0;
+    padding: 0.5rem;
 }
 
 .hamburger span {
@@ -236,17 +255,23 @@ code, .mono {
 
 .btn {
     display: inline-block;
-    padding: 0.875rem 1.75rem;
+    padding: 0.8rem 1.5rem;
     border-radius: var(--radius-md);
     text-decoration: none;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.005em;
     transition: all 0.2s ease;
     cursor: pointer;
     border: 1.5px solid transparent;
     text-align: center;
-    font-size: 0.8125rem;
+    font-size: 0.9375rem;
+}
+
+.btn:focus-visible,
+.nav-link:focus-visible,
+.hamburger:focus-visible {
+    outline: 2px solid var(--royal);
+    outline-offset: 2px;
 }
 
 .btn-primary {
@@ -286,8 +311,17 @@ code, .mono {
 }
 
 .btn-lg {
-    padding: 1rem 2.25rem;
-    font-size: 0.875rem;
+    padding: 0.95rem 2rem;
+    font-size: 1rem;
+}
+
+.btn-on-dark {
+    border-color: var(--on-dark-line);
+    color: var(--on-dark);
+}
+
+.btn-on-dark:hover {
+    color: var(--on-dark);
 }
 
 /* ==========================================
@@ -1526,4 +1560,185 @@ code, .mono {
     .check-grid { grid-template-columns: 1fr; }
     .step-card { grid-template-columns: 1fr; }
     .article-list { grid-template-columns: 1fr; }
+}
+
+
+/* ==========================================
+   SITE ↔ APP INTEGRATION (2026-12-05)
+   ========================================== */
+
+.hero-note {
+    margin-top: 1rem;
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+}
+
+.hero-note a {
+    color: var(--royal);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.hero-note a:hover { text-decoration: underline; }
+
+.link-on-dark { color: var(--on-dark); text-decoration: underline; }
+
+.page-header-actions { margin-top: 1.75rem; display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+/* Footer: logo, email and the same Start Free / Sign In as the header */
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--on-dark);
+    text-decoration: none;
+    font-size: 1.35rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+.footer-logo .brand-mark { color: #60A5FA; }
+
+.footer-brand p { margin-bottom: 0.6rem; }
+
+.footer-email { color: var(--on-dark); text-decoration: none; }
+.footer-email:hover { text-decoration: underline; }
+
+.footer-cta { display: flex; align-items: center; gap: 1rem; margin-top: 1rem; }
+.footer-cta .btn { padding: 0.6rem 1.2rem; font-size: 0.875rem; }
+.footer-signin { color: var(--on-dark); text-decoration: none; font-weight: 600; font-size: 0.875rem; }
+.footer-signin:hover { text-decoration: underline; }
+
+.footer-bottom a { color: var(--on-dark-muted); }
+
+/* Contact page */
+.contact-paths .service-card { display: flex; flex-direction: column; }
+.contact-paths .service-card > p:not(.contact-path-actions) { flex: 1; }
+.contact-path-actions { margin-top: 1.25rem; }
+.contact-company { margin-top: 1.5rem; color: var(--ink-muted); font-size: 0.9375rem; }
+
+/* Documentation page */
+.docs-layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 3rem;
+    align-items: start;
+}
+
+.docs-toc {
+    position: sticky;
+    top: 6rem;
+    font-size: 0.9rem;
+}
+
+.docs-toc p {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--ink-faint);
+    margin-bottom: 0.75rem;
+}
+
+.docs-toc ul { list-style: none; border-left: 1px solid var(--royal-line); }
+.docs-toc li a {
+    display: block;
+    padding: 0.3rem 0 0.3rem 0.9rem;
+    color: var(--ink-muted);
+    text-decoration: none;
+}
+.docs-toc li a:hover { color: var(--royal); }
+
+.docs-content { max-width: 760px; }
+.docs-section { padding-bottom: 2.5rem; margin-bottom: 2.5rem; border-bottom: 1px solid var(--royal-line); scroll-margin-top: 6rem; }
+.docs-section:last-child { border-bottom: 0; }
+.docs-section h2 { font-size: 1.6rem; margin-bottom: 1rem; color: var(--ink); }
+.docs-section p, .docs-section li, .docs-section dd { color: var(--ink-muted); font-size: 1rem; line-height: 1.7; }
+.docs-section p + p { margin-top: 0.75rem; }
+.docs-section ul, .docs-section ol { padding-left: 1.25rem; margin-top: 0.75rem; }
+.docs-section li { margin-bottom: 0.5rem; }
+.docs-section strong, .docs-section dt { color: var(--ink); }
+.docs-section a { color: var(--royal); }
+.docs-section code {
+    font-size: 0.875em;
+    background: var(--royal-soft);
+    border-radius: 4px;
+    padding: 0.1em 0.35em;
+}
+.docs-terms dt { font-weight: 600; margin-top: 1rem; }
+.docs-terms dd { margin-top: 0.25rem; }
+
+/* The full navigation (8 links + Sign In + Start Free) needs ~1100px. */
+@media (max-width: 1100px) {
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 70px;
+        flex-direction: column;
+        background: var(--nav-glass);
+        backdrop-filter: blur(16px);
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        box-shadow: var(--shadow-lg);
+        padding: 1.5rem 0 2rem;
+        gap: 1.1rem;
+        border-top: 1px solid var(--royal-line);
+        max-height: calc(100vh - 70px);
+        overflow-y: auto;
+    }
+
+    .nav-menu.active { left: 0; }
+
+    .hamburger { display: flex; }
+
+    .nav-actions {
+        flex-direction: column;
+        margin: 0.5rem 0 0;
+        gap: 0.9rem;
+    }
+}
+
+@media (max-width: 860px) {
+    .docs-layout { grid-template-columns: 1fr; gap: 1.5rem; }
+    .docs-toc { position: static; }
+    .footer-cta { flex-wrap: wrap; }
+}
+
+/* Small screens: wide tables and product mockups scroll inside themselves
+   instead of widening the whole page (2026-12-05). */
+@media (max-width: 640px) {
+    .matrix-table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .mockup {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .mockup .mono,
+    .mockup p {
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Centered page headers keep their buttons centered too. */
+.page-header .page-header-actions { justify-content: center; }
+
+/* The open mobile menu is solid: a backdrop blur inside the (already
+   blurred) navbar doesn't render, which left page text showing through. */
+@media (max-width: 1100px) {
+    .nav-menu {
+        background: var(--cream);
+        backdrop-filter: none;
+        border-bottom: 1px solid var(--royal-line);
+    }
+}
+
+@media (min-width: 969px) {
+    .contact-paths { grid-template-columns: repeat(3, 1fr); }
 }

@@ -1,49 +1,83 @@
 // ==========================================
-// QUANTERA - Marketing Website JavaScript
+// QuanteraAI — marketing website
 // ==========================================
 
-// Wait for DOM to be fully loaded
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     initMobileMenu();
     initSmoothScroll();
     initContactForm();
     initScrollEffects();
+    initBeacons();
 });
+
+// ==========================================
+// PRIVACY-CONSCIOUS FUNNEL COUNTERS (2026-12-05)
+// Sends only an event name from a fixed list to QuanteraAI's own API, where
+// it adds 1 to a daily total. No cookies (credentials: 'omit'), no
+// identifiers, nothing about the page or the visitor — and nothing at all
+// when the browser asks not to be tracked (Do Not Track / Global Privacy
+// Control). See quantera-api/quantera/analytics/routes.py.
+// ==========================================
+var BEACON_URL = 'https://api.quanteraai.io/analytics/beacon';
+
+function beacon(eventName) {
+    try {
+        if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;
+        fetch(BEACON_URL, {
+            method: 'POST',
+            body: JSON.stringify({ e: eventName, s: 'site' }),
+            headers: { 'Content-Type': 'text/plain' },
+            credentials: 'omit',
+            keepalive: true,
+            mode: 'no-cors'
+        }).catch(function () {});
+    } catch (e) {
+        // Counting is best effort; it never affects the page.
+    }
+}
+
+function initBeacons() {
+    var pageEvent = document.body.getAttribute('data-beacon');
+    if (pageEvent) beacon(pageEvent);
+    document.addEventListener('click', function (event) {
+        var link = event.target.closest('[data-beacon]');
+        if (link && link !== document.body) beacon(link.getAttribute('data-beacon'));
+    });
+}
 
 // ==========================================
 // MOBILE MENU TOGGLE
 // ==========================================
 function initMobileMenu() {
-    const hamburger = document.querySelector('.hamburger');
-    const navMenu = document.querySelector('.nav-menu');
-    const navLinks = document.querySelectorAll('.nav-link');
+    var hamburger = document.querySelector('.hamburger');
+    var navMenu = document.querySelector('.nav-menu');
+    if (!hamburger || !navMenu) return;
 
-    // Toggle menu on hamburger click
-    if (hamburger) {
-        hamburger.addEventListener('click', function() {
-            navMenu.classList.toggle('active');
-
-            // Animate hamburger icon
-            hamburger.classList.toggle('active');
-        });
+    function setOpen(open) {
+        navMenu.classList.toggle('active', open);
+        hamburger.classList.toggle('active', open);
+        hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        hamburger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     }
 
-    // Close menu when clicking on a nav link
-    navLinks.forEach(link => {
-        link.addEventListener('click', function() {
-            navMenu.classList.remove('active');
-            hamburger.classList.remove('active');
-        });
+    hamburger.addEventListener('click', function () {
+        setOpen(!navMenu.classList.contains('active'));
     });
 
-    // Close menu when clicking outside
-    document.addEventListener('click', function(event) {
-        const isClickInsideNav = navMenu.contains(event.target);
-        const isClickOnHamburger = hamburger.contains(event.target);
+    navMenu.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () { setOpen(false); });
+    });
 
-        if (!isClickInsideNav && !isClickOnHamburger && navMenu.classList.contains('active')) {
-            navMenu.classList.remove('active');
-            hamburger.classList.remove('active');
+    document.addEventListener('click', function (event) {
+        if (!navMenu.contains(event.target) && !hamburger.contains(event.target) && navMenu.classList.contains('active')) {
+            setOpen(false);
+        }
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && navMenu.classList.contains('active')) {
+            setOpen(false);
+            hamburger.focus();
         }
     });
 }
@@ -52,222 +86,95 @@ function initMobileMenu() {
 // SMOOTH SCROLLING
 // ==========================================
 function initSmoothScroll() {
-    // Add smooth scrolling to all links with hash
-    const links = document.querySelectorAll('a[href^="#"]');
-
-    links.forEach(link => {
-        link.addEventListener('click', function(e) {
-            const href = this.getAttribute('href');
-
-            // Skip if it's just "#" or targets non-existent elements
-            if (href === '#' || href === '#privacy' || href === '#terms') {
-                return;
-            }
-
-            const targetId = href.substring(1);
-            const targetSection = document.getElementById(targetId);
-
-            if (targetSection) {
-                e.preventDefault();
-
-                // Get navbar height for offset
-                const navbar = document.querySelector('.navbar');
-                const navbarHeight = navbar ? navbar.offsetHeight : 0;
-
-                // Calculate target position
-                const targetPosition = targetSection.offsetTop - navbarHeight - 20;
-
-                // Smooth scroll
-                window.scrollTo({
-                    top: targetPosition,
-                    behavior: 'smooth'
-                });
-            }
+    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+            var href = this.getAttribute('href');
+            if (href === '#') return;
+            var target = document.getElementById(href.substring(1));
+            if (!target) return;
+            e.preventDefault();
+            var navbar = document.querySelector('.navbar');
+            var offset = navbar ? navbar.offsetHeight : 0;
+            window.scrollTo({ top: target.offsetTop - offset - 20, behavior: 'smooth' });
         });
     });
 }
 
 // ==========================================
-// CONTACT FORM HANDLING
+// CONTACT / DEMO FORMS (Web3Forms)
 // ==========================================
 function initContactForm() {
-    const form = document.getElementById('contactForm');
+    var form = document.getElementById('contactForm');
+    if (!form) return;
 
-    if (form) {
-        form.addEventListener('submit', function(e) {
-            e.preventDefault(); // Prevent redirect to web3forms.com/success
+    form.addEventListener('submit', function (e) {
+        e.preventDefault(); // stay on the page instead of Web3Forms' success page
+        var submitButton = form.querySelector('button[type="submit"]');
+        var originalText = submitButton.textContent;
+        submitButton.textContent = 'Sending...';
+        submitButton.disabled = true;
 
-            // Show loading state
-            const submitButton = form.querySelector('button[type="submit"]');
-            const originalButtonText = submitButton.textContent;
-            submitButton.textContent = 'Sending...';
-            submitButton.disabled = true;
-
-            // Get form data
-            const formData = new FormData(form);
-
-            // Submit to Web3Forms
-            fetch('https://api.web3forms.com/submit', {
-                method: 'POST',
-                body: formData
-            })
-            .then(response => response.json())
-            .then(data => {
+        fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(form) })
+            .then(function (response) { return response.json(); })
+            .then(function (data) {
                 if (data.success) {
-                    showFormMessage('success', 'Message sent successfully!');
+                    showFormMessage('success', "Thanks — your message was sent. We'll get back to you soon.");
                     form.reset();
+                    var successEvent = form.getAttribute('data-beacon-success');
+                    if (successEvent) beacon(successEvent);
                 } else {
-                    showFormMessage('error', 'Failed to send message. Please try again.');
+                    showFormMessage('error', 'Your message could not be sent. Please try again, or email admin@quanteraai.io.');
                 }
-                submitButton.textContent = originalButtonText;
-                submitButton.disabled = false;
             })
-            .catch(error => {
-                showFormMessage('error', 'Failed to send message. Please try again.');
-                submitButton.textContent = originalButtonText;
+            .catch(function () {
+                showFormMessage('error', 'Your message could not be sent. Please try again, or email admin@quanteraai.io.');
+            })
+            .finally(function () {
+                submitButton.textContent = originalText;
                 submitButton.disabled = false;
             });
-        });
-    }
-}
-
-// ==========================================
-// FORM MESSAGE DISPLAY
-// ==========================================
-function showFormMessage(type, message) {
-    // Remove existing messages
-    const existingMessage = document.querySelector('.form-message');
-    if (existingMessage) {
-        existingMessage.remove();
-    }
-
-    // Create message element
-    const messageDiv = document.createElement('div');
-    messageDiv.className = `form-message form-message-${type}`;
-    messageDiv.textContent = message;
-
-    // Add styles
-    messageDiv.style.padding = '1rem';
-    messageDiv.style.marginBottom = '1rem';
-    messageDiv.style.borderRadius = '0.5rem';
-    messageDiv.style.fontWeight = '500';
-
-    if (type === 'success') {
-        messageDiv.style.backgroundColor = '#d1fae5';
-        messageDiv.style.color = '#065f46';
-        messageDiv.style.border = '2px solid #10b981';
-    } else {
-        messageDiv.style.backgroundColor = '#fee2e2';
-        messageDiv.style.color = '#991b1b';
-        messageDiv.style.border = '2px solid #ef4444';
-    }
-
-    // Insert message before form
-    const form = document.getElementById('contactForm');
-    form.parentNode.insertBefore(messageDiv, form);
-
-    // Auto-remove after 5 seconds
-    setTimeout(() => {
-        messageDiv.style.transition = 'opacity 0.5s';
-        messageDiv.style.opacity = '0';
-        setTimeout(() => messageDiv.remove(), 500);
-    }, 5000);
-}
-
-// ==========================================
-// SCROLL EFFECTS (NAVBAR SHADOW)
-// ==========================================
-function initScrollEffects() {
-    const navbar = document.querySelector('.navbar');
-
-    window.addEventListener('scroll', function() {
-        if (window.scrollY > 50) {
-            navbar.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1)';
-        } else {
-            navbar.style.boxShadow = '0 1px 2px 0 rgba(0, 0, 0, 0.05)';
-        }
     });
 }
 
-// ==========================================
-// ANALYTICS & TRACKING (FOR SALES TEAM)
-// ==========================================
+function showFormMessage(type, message) {
+    var existing = document.querySelector('.form-message');
+    if (existing) existing.remove();
 
-// Track CTA button clicks
-document.addEventListener('click', function(e) {
-    const target = e.target;
-
-    // Track demo requests
-    if (target.closest('.btn-primary') && target.textContent.includes('Demo')) {
-        trackEvent('CTA', 'Click', 'Request Demo');
+    var box = document.createElement('div');
+    box.className = 'form-message form-message-' + type;
+    box.setAttribute('role', type === 'success' ? 'status' : 'alert');
+    box.textContent = message;
+    box.style.padding = '1rem';
+    box.style.marginBottom = '1rem';
+    box.style.borderRadius = '0.5rem';
+    box.style.fontWeight = '500';
+    if (type === 'success') {
+        box.style.backgroundColor = '#d1fae5';
+        box.style.color = '#065f46';
+        box.style.border = '2px solid #10b981';
+    } else {
+        box.style.backgroundColor = '#fee2e2';
+        box.style.color = '#991b1b';
+        box.style.border = '2px solid #ef4444';
     }
-
-    // Track sales contact
-    if (target.closest('.btn') && target.textContent.includes('Sales')) {
-        trackEvent('CTA', 'Click', 'Contact Sales');
-    }
-});
-
-// Generic event tracking function
-// Replace with your analytics platform (Google Analytics, Mixpanel, etc.)
-function trackEvent(category, action, label) {
-    console.log(`Event tracked: ${category} - ${action} - ${label}`);
-
-    // Example: Google Analytics 4
-    // if (typeof gtag !== 'undefined') {
-    //     gtag('event', action, {
-    //         'event_category': category,
-    //         'event_label': label
-    //     });
-    // }
-
-    // Example: Facebook Pixel
-    // if (typeof fbq !== 'undefined') {
-    //     fbq('track', action, {
-    //         category: category,
-    //         label: label
-    //     });
-    // }
+    var form = document.getElementById('contactForm');
+    form.parentNode.insertBefore(box, form);
+    setTimeout(function () {
+        box.style.transition = 'opacity 0.5s';
+        box.style.opacity = '0';
+        setTimeout(function () { box.remove(); }, 500);
+    }, 8000);
 }
 
 // ==========================================
-// PAGE VISIBILITY TRACKING
+// NAVBAR SHADOW ON SCROLL
 // ==========================================
-
-// Track which sections users spend time on
-let sectionTimers = {};
-let currentSection = null;
-
-function initSectionTracking() {
-    const sections = document.querySelectorAll('section[id]');
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const sectionId = entry.target.id;
-
-                // Start timer for this section
-                if (currentSection && sectionTimers[currentSection]) {
-                    const timeSpent = Date.now() - sectionTimers[currentSection];
-                    trackEvent('Section', 'Time Spent', `${currentSection}: ${Math.round(timeSpent / 1000)}s`);
-                }
-
-                currentSection = sectionId;
-                sectionTimers[sectionId] = Date.now();
-            }
-        });
-    }, { threshold: 0.5 });
-
-    sections.forEach(section => observer.observe(section));
+function initScrollEffects() {
+    var navbar = document.querySelector('.navbar');
+    if (!navbar) return;
+    window.addEventListener('scroll', function () {
+        navbar.style.boxShadow = window.scrollY > 50
+            ? '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
+            : '0 1px 0 var(--royal-line)';
+    }, { passive: true });
 }
-
-// Initialize section tracking
-initSectionTracking();
-
-// ==========================================
-// SALES TEAM UTILITIES
-// ==========================================
-
-// Log page visits
-console.log('%cQuantera Marketing Website', 'font-size: 16px; font-weight: bold; color: #24408C;');
-console.log('%cFor sales team support, contact: admin@quanteraai.io', 'color: #5B6478;');
