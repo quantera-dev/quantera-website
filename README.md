@@ -49,9 +49,19 @@ Brand blue `#2563EB` (dark mode `#3B82F6` here, `#60A5FA` in the app for contras
 - the API's health endpoint;
 - that every HTTPS certificate has at least 14 days left.
 
-A check counts as down only after failing 3 times, 20 seconds apart. When that happens, the workflow opens one issue labelled `uptime` that mentions @quantera-dev, so GitHub emails you. When everything is back up, it comments and closes the issue. To run it by hand: Actions → Uptime check → Run workflow.
+A check counts as down only after failing 3 times, 20 seconds apart.
+
+**Where results go.** Each run sends its results privately to **Platform Console → Uptime** in the app, which only platform operators can see. The workflow uses the repository secret `QUANTERA_UPTIME_REPORT_TOKEN`, and the same value is set on the server.
+
+**Alerts:**
+
+- The app emails every platform operator once when something goes down and once when it recovers.
+- If the whole server is down, it can't email anyone. For that case, the workflow marks the first run of an outage as failed, and GitHub emails the repository owner privately.
+- Nothing is posted publicly.
+
+Test alerts are sent from Platform Console → Uptime → **Send test alert**.
 
 Two things to know:
 
 - GitHub can start scheduled runs a few minutes late.
-- GitHub pauses scheduled workflows in a public repository after 60 days without a commit. It emails a warning first; any push, or re-enabling the workflow under Actions, resumes it.
+- GitHub pauses scheduled workflows in a public repository after 60 days without a commit. It emails a warning first; any push, or re-enabling the workflow under Actions, resumes it. Platform Console → Uptime also flags a monitor that has stopped reporting.

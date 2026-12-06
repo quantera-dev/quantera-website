@@ -1,27 +1,26 @@
 name: Uptime check
 
-# Every 5 minutes (GitHub may run scheduled jobs a few minutes late), check
+# Every 5 minutes (GitHub may start scheduled runs a few minutes late) check
 # quanteraai.io, app.quanteraai.io and api.quanteraai.io with
-# tools/uptime_check.py. When something is down after 3 tries, open ONE issue
-# labelled "uptime" that mentions the owner — GitHub emails them. When
-# everything is back, comment and close it. Free: public repository.
+# tools/uptime_check.py, then send the results to QuanteraAI's Platform
+# Console → Uptime (admin only), which emails platform operators privately
+# when something goes down and when it recovers. Nothing is posted publicly.
+#
+# If an outage STARTS, this run is marked failed, so GitHub also emails the
+# repository owner privately — that still works when the whole server is
+# down and can't email anyone itself. The last status is remembered between
+# runs (actions/cache), so a long outage doesn't email every 5 minutes.
+#
 # Note: GitHub pauses scheduled workflows in a public repository after 60
-# days without any commit, and emails a warning first — push any change (or
-# re-enable it under Actions) to keep it running.
+# days without any commit, and emails a warning first.
 
 on:
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
-    inputs:
-      test_alert:
-        description: "Add one deliberately failing check, to test the alert issue and email"
-        type: boolean
-        default: false
 
 permissions:
   contents: read
-  issues: write
 
 concurrency:
   group: uptime
@@ -31,44 +30,38 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    env:
-      GH_TOKEN: ${{ github.token }}
-      GH_REPO: ${{ github.repository }}
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: tools/uptime_check.py
           sparse-checkout-cone-mode: false
+      - name: Restore the last status
+        uses: actions/cache/restore@v4
+        with:
+          path: .uptime-state
+          key: uptime-state-${{ github.run_id }}
+          restore-keys: uptime-state-
       - id: check
+        run: python3 tools/uptime_check.py --json results.json --state .uptime-state/status
+      - name: Report to Platform Console → Uptime
         env:
-          UPTIME_TEST_ALERT: ${{ inputs.test_alert && '1' || '' }}
-        run: python3 tools/uptime_check.py
-      - name: Open the alert issue (once) when something is down
-        if: steps.check.outputs.status == 'down'
+          TOKEN: ${{ secrets.QUANTERA_UPTIME_REPORT_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "QUANTERA_UPTIME_REPORT_TOKEN secret is not set — not reporting"; exit 0; fi
+          code=$(curl -sS -o response.txt -w '%{http_code}' -m 20 -X POST \
+            -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+            --data @results.json https://api.quanteraai.io/platform/uptime/report || echo 000)
+          echo "Report answered HTTP $code: $(head -c 200 response.txt 2>/dev/null)"
+      - name: Remember this status
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .uptime-state
+          key: uptime-state-${{ github.run_id }}
+      - name: Mark the run failed when an outage starts (GitHub emails the owner privately)
+        if: steps.check.outputs.alert == 'true'
         env:
-          REPORT: ${{ steps.check.outputs.report }}
           FAILED: ${{ steps.check.outputs.failed }}
         run: |
-          gh label create uptime --color B60205 --description "Automatic uptime alert" 2>/dev/null || true
-          open=$(gh issue list --label uptime --state open --json number --jq '.[0].number')
-          if [ -z "$open" ]; then
-            {
-              echo "**QuanteraAI is down:** $FAILED"
-              echo
-              echo "$REPORT"
-              echo
-              echo "@quantera-dev — this issue closes itself as soon as everything is back up."
-            } > body.md
-            gh issue create --title "Down: $FAILED" --label uptime --body-file body.md
-          else
-            echo "Alert issue #$open is already open."
-          fi
-      - name: Close the alert issue when everything is back up
-        if: steps.check.outputs.status == 'up'
-        env:
-          REPORT: ${{ steps.check.outputs.report }}
-        run: |
-          for n in $(gh issue list --label uptime --state open --json number --jq '.[].number'); do
-            { echo "Everything is back up."; echo; echo "$REPORT"; } > body.md
-            gh issue close "$n" --comment "$(cat body.md)"
-          done
+          echo "::error::QuanteraAI is down: $FAILED — see Platform Console → Uptime"
+          exit 1

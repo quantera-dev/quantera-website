@@ -9,13 +9,17 @@ Checks, each retried 3 times 20 s apart before counting as down:
   api.quanteraai.io/healthz 200 and {"status": "ok"}
   HTTPS certificates of all three hosts valid for at least 14 more days
 
-Prints a Markdown report and writes `status=up|down` plus the report to
-$GITHUB_OUTPUT for the workflow, which opens or closes the alert issue.
-Standard library only.
+Prints a Markdown report. With --json FILE it writes {"results": [...]} for the
+workflow to send to Platform Console → Uptime (POST /platform/uptime/report).
+With --state FILE it remembers the last status between runs and sets
+`alert=true` in $GITHUB_OUTPUT only when an outage STARTS — the workflow then
+fails that one run, so GitHub emails the repository owner privately even if
+the whole server is down. Standard library only.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import socket
@@ -84,12 +88,6 @@ CHECKS = [
     ("HTTPS certificate: api.quanteraai.io", cert_check("api.quanteraai.io")),
 ]
 
-# A manual run with "test alert" adds one check that always fails, to prove
-# the alert issue (and its email) works end to end.
-if os.environ.get("UPTIME_TEST_ALERT") == "1":
-    CHECKS.append(("Test alert (deliberate failure from a manual run)",
-                   page_check("https://quanteraai.io/uptime-test-page-that-does-not-exist", ["x"])))
-
 
 def attempt(check) -> str | None:
     problem = None
@@ -105,23 +103,45 @@ def attempt(check) -> str | None:
     return problem
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--json", help="write the results here for the Uptime report")
+    parser.add_argument("--state", help="file that remembers the previous status between runs")
+    args = parser.parse_args(argv)
+
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    rows, down = [], []
+    rows, down, results = [], [], []
     for name, check in CHECKS:
         problem = attempt(check)
         rows.append(f"| {name} | {'✅ up' if problem is None else '❌ ' + problem} |")
+        results.append({"name": name, "ok": problem is None, "detail": (problem or "up")[:290]})
         if problem is not None:
             down.append(name)
+    status = "down" if down else "up"
     report = "\n".join([f"Checked {now} from GitHub Actions ({TRIES} tries, {PAUSE}s apart).", "",
                         "| Check | Result |", "|---|---|", *rows])
     print(report)
+
+    previous = None
+    if args.state and os.path.exists(args.state):
+        with open(args.state, encoding="utf-8") as f:
+            previous = f.read().strip() or None
+    alert = status == "down" and previous != "down"
+    if args.state:
+        os.makedirs(os.path.dirname(os.path.abspath(args.state)), exist_ok=True)
+        with open(args.state, "w", encoding="utf-8") as f:
+            f.write(status)
+    if args.json:
+        with open(args.json, "w", encoding="utf-8") as f:
+            json.dump({"results": results}, f)
+    print(f"\nstatus={status} previous={previous} alert={str(alert).lower()}")
+
     output = os.environ.get("GITHUB_OUTPUT")
     if output:
         with open(output, "a", encoding="utf-8") as f:
-            f.write(f"status={'down' if down else 'up'}\n")
+            f.write(f"status={status}\n")
+            f.write(f"alert={str(alert).lower()}\n")
             f.write(f"failed={', '.join(down)}\n")
-            f.write("report<<QUANTERA_REPORT_EOF\n" + report + "\nQUANTERA_REPORT_EOF\n")
     return 0  # the workflow decides what to do; a failed check isn't a failed job
 
 
