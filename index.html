@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0OccKDuTmDMTnwzvLjt77b4TR9ydMPjQzRNhIgPcalo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://api.web3forms.com https://api.quanteraai.io; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0OccKDuTmDMTnwzvLjt77b4TR9ydMPjQzRNhIgPcalo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://api.web3forms.com https://api.quanteraai.io; form-action 'self' https://api.web3forms.com https://app.quanteraai.io; base-uri 'self'; object-src 'none'">
     <meta name="description" content="QuanteraAI finds quantum-vulnerable cryptography in your source code, builds a Cryptographic Bill of Materials (CBOM), and generates and verifies ML-KEM and ML-DSA migrations for supported patterns.">
     <title>QuanteraAI | Post-Quantum Cryptography Migration &amp; Verification</title>
     <script>
@@ -119,6 +119,24 @@
                     <span class="qchip qchip-neutral">Retain</span>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         WEBSCAN — free website post-quantum readiness check. A plain GET
+         form to the app: no script, no CORS, no third-party code.
+         ============================================================ -->
+    <section class="section section-light scan-hero" id="webscan" aria-labelledby="webscan-title">
+        <div class="container text-center">
+            <div class="hero-eyebrow">WebScan · Free, no account</div>
+            <h2 class="section-title" id="webscan-title">Is Your Website Ready for the Quantum Era?</h2>
+            <p class="section-subtitle">Enter a public website. We check whether it negotiates post-quantum key exchange, what its certificate relies on, and how exposed recorded traffic is to harvest-now-decrypt-later.</p>
+            <form class="scan-form" action="https://app.quanteraai.io/scan" method="get" role="search" aria-label="Scan a website">
+                <label class="scan-label" for="webscan-url">Website address</label>
+                <input id="webscan-url" class="scan-input" type="text" name="url" inputmode="url" placeholder="example.com" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="2048" required>
+                <button type="submit" class="btn btn-primary btn-lg">Scan Website</button>
+            </form>
+            <p class="hero-note">An external assessment of what the site publicly exposes. It is not a certification.</p>
         </div>
     </section>
 

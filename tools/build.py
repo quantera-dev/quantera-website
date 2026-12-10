@@ -152,7 +152,7 @@ CSP_TEMPLATE = (
     "default-src 'self'; script-src 'self' {hashes}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
     "font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; "
     "connect-src 'self' https://api.web3forms.com https://api.quanteraai.io; "
-    "form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'"
+    "form-action 'self' https://api.web3forms.com https://app.quanteraai.io; base-uri 'self'; object-src 'none'"
 )
 INLINE_SCRIPT = re.compile(r"<script(?![^>]*\bsrc=)(?![^>]*application/ld\+json)[^>]*>(.*?)</script>", re.S)
 

@@ -1742,3 +1742,52 @@ code, .mono {
 @media (min-width: 969px) {
     .contact-paths { grid-template-columns: repeat(3, 1fr); }
 }
+
+
+/* ==========================================
+   WEBSCAN HERO BLOCK (2026-12-10) — plain GET form to the app
+   ========================================== */
+
+.scan-hero .section-title,
+.scan-hero .section-subtitle {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.scan-form {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    max-width: 640px;
+    margin: 2rem auto 0;
+}
+
+.scan-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.scan-input {
+    flex: 1 1 280px;
+    min-width: 0;
+    padding: 0.9375rem 1.125rem;
+    border: 1px solid var(--royal-line);
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    font-family: inherit;
+    background-color: var(--paper-white);
+    color: var(--ink);
+    transition: all 0.2s ease;
+}
+
+.scan-input:focus {
+    outline: none;
+    border-color: var(--royal);
+    box-shadow: 0 0 0 3px var(--royal-soft);
+}
