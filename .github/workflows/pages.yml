@@ -28,7 +28,7 @@ jobs:
       - name: Stage the public site
         run: |
           mkdir _site
-          cp -r *.html styles.css script.js favicon.svg og-image.png demo.mp4 robots.txt sitemap.xml CNAME .well-known resources solutions _site/
+          cp -r *.html styles.css script.js favicon.svg logo.svg logo-dark.svg og-image.png demo.mp4 robots.txt sitemap.xml CNAME .well-known resources solutions _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

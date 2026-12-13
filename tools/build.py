@@ -36,11 +36,11 @@ SITE = CONFIG["site_url"]
 APP = CONFIG["app_url"]
 ESC = lambda value: html.escape(str(value), quote=True)  # noqa: E731
 
-MARK = ('<svg class="brand-mark" viewBox="0 0 40 40" width="28" height="28" fill="none" '
-        'xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
-        '<circle cx="20" cy="20" r="7" stroke="currentColor" stroke-width="2.5"/>'
-        '<circle cx="20" cy="20" r="14" stroke="currentColor" stroke-width="1.75" stroke-opacity="0.45"/>'
-        '<circle class="brand-mark-dot" cx="20" cy="20" r="3"/></svg>')
+# 2026-12-13: new wordmark. logo.svg on light backgrounds, logo-dark.svg on dark
+# ones (night mode and the footer band); styles.css shows the right one.
+LOGO = ('<img class="brand-logo brand-logo-light" src="/logo.svg" alt="" width="179" height="30">'
+        '<img class="brand-logo brand-logo-dark" src="/logo-dark.svg" alt="" width="179" height="30">')
+LOGO_ON_DARK = '<img class="brand-logo" src="/logo-dark.svg" alt="" width="179" height="30">'
 
 
 def is_active(item: dict, path: str) -> bool:
@@ -56,8 +56,7 @@ def render_nav(path: str) -> str:
     return (
         '<nav class="navbar" aria-label="Main">\n'
         '        <div class="container">\n'
-        f'            <a class="nav-brand" href="/" aria-label="{ESC(CONFIG["brand"])} home">{MARK}'
-        f'<span class="brand-name">{ESC(CONFIG["brand"])}</span></a>\n'
+        f'            <a class="nav-brand" href="/" aria-label="{ESC(CONFIG["brand"])} home">{LOGO}</a>\n'
         '            <ul class="nav-menu" id="nav-menu">\n'
         + "".join(f"                {i}\n" for i in items) +
         '                <li class="nav-actions">'
@@ -82,8 +81,7 @@ def render_footer() -> str:
         '        <div class="container">\n'
         '            <div class="footer-content">\n'
         '                <div class="footer-brand">\n'
-        f'                    <a class="footer-logo" href="/" aria-label="{ESC(CONFIG["brand"])} home">{MARK}'
-        f'<span>{ESC(CONFIG["brand"])}</span></a>\n'
+        f'                    <a class="footer-logo" href="/" aria-label="{ESC(CONFIG["brand"])} home">{LOGO_ON_DARK}</a>\n'
         f'                    <p>{ESC(CONFIG["tagline"])}</p>\n'
         f'                    <p><a class="footer-email" href="mailto:{ESC(CONFIG["email"])}">{ESC(CONFIG["email"])}</a></p>\n'
         f'                    <p class="footer-cta"><a href="{APP}/start" class="btn btn-primary" data-beacon="start_free_click">Start Free</a>'

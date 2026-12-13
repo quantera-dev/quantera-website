@@ -181,22 +181,24 @@ code, .mono {
     flex-shrink: 0;
 }
 
-.nav-brand h1,
-.nav-brand .brand-name {
+.nav-brand h1 {
     font-size: 1.5rem;
     font-weight: 600;
     color: var(--royal);
     letter-spacing: 0.005em;
 }
 
-.brand-mark {
-    color: var(--royal);
+/* Wordmark: the light version by day, the dark version at night */
+.brand-logo {
+    display: block;
+    height: 30px;
+    width: auto;
     flex-shrink: 0;
 }
 
-.brand-mark-dot {
-    fill: var(--gold);
-}
+.brand-logo-dark { display: none; }
+:root[data-theme="dark"] .brand-logo-light { display: none; }
+:root[data-theme="dark"] .brand-logo-dark { display: block; }
 
 .nav-menu {
     display: flex;
@@ -1597,7 +1599,6 @@ code, .mono {
     margin-bottom: 0.75rem;
 }
 
-.footer-logo .brand-mark { color: #60A5FA; }
 
 .footer-brand p { margin-bottom: 0.6rem; }
 
