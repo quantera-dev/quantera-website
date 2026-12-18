@@ -1791,3 +1791,189 @@ code, .mono {
     border-color: var(--royal);
     box-shadow: 0 0 0 3px var(--royal-soft);
 }
+
+
+/* ==========================================
+   THE QUANTUM THREAT (2026-12-17) — Shor and Grover cards on the home page.
+   Reuses .services-grid / .service-card / .qchip / .step-track.
+   ========================================== */
+
+.threat-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.threat-card .service-header {
+    margin-bottom: 1rem;
+}
+
+.threat-card .threat-kicker {
+    margin-top: 0.3rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--ink);
+}
+
+.threat-icon-hot { color: var(--danger); }
+.threat-icon-warn { color: var(--warn); }
+
+.threat-label {
+    margin: 1.5rem 0 0.65rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+}
+
+.threat-label-pqc {
+    margin-top: 0;
+    color: var(--royal);
+}
+
+.threat-card .threat-chips,
+.threat-card .threat-map {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.threat-card .threat-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.threat-card .threat-list {
+    margin: 0 0 1.75rem;
+}
+
+.threat-response {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--royal-line);
+}
+
+.threat-card .threat-map {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.threat-map li {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.threat-map .qchip {
+    white-space: normal;
+}
+
+.threat-map .qchip-neutral {
+    color: var(--ink-muted);
+}
+
+.threat-arrow {
+    font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+    font-size: 0.8125rem;
+    color: var(--ink-faint);
+}
+
+.threat-card .threat-footnote {
+    margin-top: 0.85rem;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--ink-muted);
+}
+
+.threat-strength {
+    margin: 0 0 1.75rem;
+}
+
+.strength-row {
+    display: grid;
+    grid-template-columns: 4.75rem 1fr 5.25rem;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.4rem 0;
+    font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+    font-size: 0.8125rem;
+}
+
+.strength-name {
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.strength-value {
+    text-align: right;
+    white-space: nowrap;
+    color: var(--ink-muted);
+}
+
+.strength-bar {
+    position: relative;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--royal-line);
+    overflow: hidden;
+}
+
+.strength-fill {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    border-radius: inherit;
+}
+
+.strength-half { width: 50%; }
+.strength-full { width: 100%; }
+.strength-warn { background: var(--warn); }
+.strength-ok { background: var(--pqc); }
+
+.threat-close {
+    max-width: 760px;
+    margin: 3.5rem auto 0;
+}
+
+.threat-close h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 0.75rem;
+}
+
+.threat-close p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--ink-muted);
+    margin-bottom: 1.25rem;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (max-width: 900px) {
+    .threat-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+    .threat-card { padding: 1.75rem 1.5rem; }
+    .threat-close { margin-top: 2.5rem; }
+    .threat-close h3 { font-size: 1.25rem; }
+    .strength-row { grid-template-columns: 4.25rem 1fr 4.75rem; gap: 0.6rem; }
+}

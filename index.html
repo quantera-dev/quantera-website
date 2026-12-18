@@ -158,6 +158,109 @@
     </section>
 
     <!-- ============================================================
+         THE QUANTUM THREAT — Shor and Grover, and how QuanteraAI responds
+         ============================================================ -->
+    <section class="section section-light threat-section" id="quantum-threat" aria-labelledby="quantum-threat-title">
+        <div class="container">
+            <div class="section-eyebrow">The Quantum Threat</div>
+            <h2 class="section-title" id="quantum-threat-title">Two quantum algorithms are reshaping the future of cybersecurity.</h2>
+            <p class="section-subtitle">Quantum computing threatens the mathematical foundations of modern cryptography. Shor's and Grover's algorithms pose very different risks to the encryption, authentication and digital signatures that protect enterprise infrastructure.</p>
+
+            <div class="services-grid threat-grid">
+                <article class="service-card threat-card" aria-labelledby="shor-title">
+                    <div class="service-header">
+                        <div class="service-icon threat-icon-hot" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V7.5a4 4 0 0 1 7.6-1.7"/><path d="M12 15v2"/></svg>
+                        </div>
+                        <div>
+                            <h3 id="shor-title">Shor's algorithm</h3>
+                            <p class="threat-kicker">Breaking the foundations of public-key cryptography.</p>
+                        </div>
+                    </div>
+                    <p>A sufficiently powerful quantum computer running Shor's algorithm can efficiently solve integer factorization and discrete logarithms, the problems that widely deployed public-key cryptography relies on.</p>
+
+                    <h4 class="threat-label">Affected cryptography</h4>
+                    <ul class="threat-chips">
+                        <li class="qchip qchip-danger">RSA</li>
+                        <li class="qchip qchip-danger">ECC</li>
+                        <li class="qchip qchip-danger">ECDSA</li>
+                        <li class="qchip qchip-danger">ECDH</li>
+                        <li class="qchip qchip-danger">Diffie-Hellman</li>
+                        <li class="qchip qchip-danger">DSA</li>
+                    </ul>
+
+                    <h4 class="threat-label">Business implications</h4>
+                    <ul class="threat-list">
+                        <li>Compromised public-key encryption and key establishment</li>
+                        <li>Vulnerable digital signatures and authentication</li>
+                        <li>Exposed secure communications</li>
+                        <li>Harvest-now, decrypt-later attacks on recorded traffic</li>
+                    </ul>
+
+                    <div class="threat-response">
+                        <h4 class="threat-label threat-label-pqc">How QuanteraAI responds</h4>
+                        <p>QuanteraAI discovers quantum-vulnerable public-key cryptography, identifies its purpose and dependencies, and recommends a post-quantum alternative that fits that context. For supported patterns, it generates policy-controlled migrations to ML-KEM key establishment or ML-DSA signatures and validates them with automated engineering checks.</p>
+                        <ul class="threat-map" aria-label="Supported migration paths">
+                            <li><span class="qchip qchip-danger">RSA key protection</span><span class="threat-arrow" aria-hidden="true">→</span><span class="sr-only">migrates to</span><span class="qchip qchip-pqc">ML-KEM</span></li>
+                            <li><span class="qchip qchip-danger">RSA digital signatures</span><span class="threat-arrow" aria-hidden="true">→</span><span class="sr-only">migrates to</span><span class="qchip qchip-pqc">ML-DSA</span></li>
+                        </ul>
+                        <p class="threat-footnote">Uses outside a supported pattern are flagged for engineering review, not changed automatically.</p>
+                    </div>
+                </article>
+
+                <article class="service-card threat-card" aria-labelledby="grover-title">
+                    <div class="service-header">
+                        <div class="service-icon threat-icon-warn" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/><path d="M8 10.5h5"/></svg>
+                        </div>
+                        <div>
+                            <h3 id="grover-title">Grover's algorithm</h3>
+                            <p class="threat-kicker">Reducing the security margin of symmetric cryptography.</p>
+                        </div>
+                    </div>
+                    <p>Grover's algorithm gives a quadratic speedup over classical brute-force search, which lowers the theoretical security margin of symmetric encryption and of hash preimage resistance.</p>
+
+                    <figure class="threat-strength">
+                        <figcaption class="threat-label">Idealized quantum key-search strength</figcaption>
+                        <div class="strength-row">
+                            <span class="strength-name">AES-128</span>
+                            <span class="strength-bar" aria-hidden="true"><span class="strength-fill strength-warn strength-half"></span></span>
+                            <span class="strength-value">≈ 64-bit</span>
+                        </div>
+                        <div class="strength-row">
+                            <span class="strength-name">AES-256</span>
+                            <span class="strength-bar" aria-hidden="true"><span class="strength-fill strength-ok strength-full"></span></span>
+                            <span class="strength-value">≈ 128-bit</span>
+                        </div>
+                        <p class="threat-footnote">Theoretical query-complexity estimates, not demonstrated practical attacks. Classical strength is 128-bit and 256-bit respectively.</p>
+                    </figure>
+
+                    <div class="threat-response">
+                        <h4 class="threat-label threat-label-pqc">How QuanteraAI responds</h4>
+                        <p>QuanteraAI identifies symmetric cryptography, its key sizes and its application context, so you can tell cryptography that needs to change from cryptography that can stay. It reports the security parameters in use and recommends changes where they are warranted and supported.</p>
+                        <ul class="threat-map" aria-label="Typical outcomes">
+                            <li><span class="qchip qchip-warn">AES-128</span><span class="threat-arrow" aria-hidden="true">→</span><span class="sr-only">outcome:</span><span class="qchip qchip-neutral">Assess security requirements</span></li>
+                            <li><span class="qchip qchip-pqc">AES-256</span><span class="threat-arrow" aria-hidden="true">→</span><span class="sr-only">outcome:</span><span class="qchip qchip-neutral">Retain where appropriate</span></li>
+                        </ul>
+                        <p class="threat-footnote">Symmetric cryptography is not replaced wholesale: most of it can stay, with key sizes chosen for the data's lifetime.</p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="threat-close text-center">
+                <h3>Different quantum threats. One intelligent migration workflow.</h3>
+                <p>From identifying vulnerable algorithms to generating and verifying supported post-quantum migrations, QuanteraAI turns emerging quantum threats into actionable cryptographic intelligence, and checks that your applications still work.</p>
+                <div class="step-track">
+                    <span class="step on">Find</span><span class="arrow" aria-hidden="true">→</span>
+                    <span class="step on">Understand</span><span class="arrow" aria-hidden="true">→</span>
+                    <span class="step on">Migrate</span><span class="arrow" aria-hidden="true">→</span>
+                    <span class="step on">Verify</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
          SECTION 3 — THE PROBLEM
          ============================================================ -->
     <section class="section section-gray">
