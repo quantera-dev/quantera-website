@@ -6,8 +6,8 @@ The public website of QuanteraAI Inc. Static HTML, CSS and JavaScript, published
 
 | | quanteraai.io (this repo) | app.quanteraai.io |
 |---|---|---|
-| Purpose | Company, product, solutions, docs, contact | Sign-up, sign-in, the product, pricing, billing |
-| Pricing | Links to `app.quanteraai.io/pricing` | Rendered from the API's plan catalog, the single source of every price |
+| Purpose | Company, product, solutions, docs, contact | Sign-up, sign-in, the product, billing |
+| Pricing | None: no prices and no links to them (owner's decision, 2026-12-22) | Rendered from the API's plan catalog, the single source of every price |
 | Legal | `terms.html` / `privacy.html` forward to the app; `data-deletion.html` stays here (Meta App Review checks it) | Official Terms, Privacy, Refunds, Support |
 | Start Free / Get Started | `app.quanteraai.io/start`, which goes to sign-up or, if signed in, to the dashboard | Same |
 | Contact Sales / Request a Demo | `demo.html` (Web3Forms) | Links to `quanteraai.io/demo.html` |

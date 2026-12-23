@@ -114,8 +114,6 @@ def jsonld() -> str:
              "description": "Finds quantum-vulnerable cryptography in source code, builds a Cryptographic Bill of "
                             "Materials, and generates and verifies post-quantum migrations (ML-KEM, ML-DSA) for "
                             "supported patterns.",
-             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "url": f"{APP}/pricing",
-                        "description": "Free plan — see the pricing page for paid plans."},
              "publisher": {"@id": f"{SITE}/#organization"}},
         ],
     }

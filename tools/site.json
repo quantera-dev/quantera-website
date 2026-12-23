@@ -13,7 +13,6 @@
     {"label": "Product", "href": "/product.html", "match": ["/product.html", "/platform.html"]},
     {"label": "Solutions", "href": "/solutions.html", "match": ["/solutions.html", "/industries.html", "/solutions/"]},
     {"label": "How It Works", "href": "/how-it-works.html", "match": ["/how-it-works.html"]},
-    {"label": "Pricing", "href": "https://app.quanteraai.io/pricing", "match": []},
     {"label": "Security", "href": "/security.html", "match": ["/security.html"]},
     {"label": "Docs", "href": "/docs.html", "match": ["/docs.html", "/resources.html", "/resources/"]},
     {"label": "Company", "href": "/company.html", "match": ["/company.html"]},
@@ -24,7 +23,6 @@
       ["Product", "/product.html"],
       ["How It Works", "/how-it-works.html"],
       ["Cryptographic Inventory", "/platform.html"],
-      ["Pricing", "https://app.quanteraai.io/pricing"],
       ["Documentation", "/docs.html"]
     ]},
     {"title": "Solutions", "links": [
